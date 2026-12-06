@@ -26,13 +26,7 @@ const statuses = {
     },
 };
 
-export default function BookInformation({
-    book,
-    onFavorite,
-    onEdit,
-    onDelete,
-    favoriteProcessing,
-}: Props) {
+export default function BookInformation({ book, onFavorite, onEdit, onDelete, favoriteProcessing }: Props) {
     const reduceMotion = useReducedMotion();
     const status = statuses[book.status];
 
@@ -40,35 +34,26 @@ export default function BookInformation({
         <section className="flex flex-col gap-6 rounded-xl border border-border bg-card p-5 sm:flex-row sm:p-6">
             <div className="flex aspect-[2/3] w-36 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted shadow-sm sm:w-44">
                 {book.cover ? (
-                    <img
-                        src={`/storage/${book.cover}`}
-                        alt={book.title}
-                        className="size-full object-cover"
-                    />
+                    <img src={`/storage/${book.cover}`} alt={book.title} className="size-full object-cover" />
                 ) : (
                     <BookOpen className="size-12 text-muted-foreground" />
                 )}
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
-                <span
-                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${status.className}`}
-                >
+                <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${status.className}`}>
                     {status.label}
                 </span>
 
                 <div className="flex flex-col gap-1.5">
-                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                        {book.title}
-                    </h1>
+                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">{book.title}</h1>
 
                     <p className="text-sm text-muted-foreground">{book.author}</p>
                 </div>
 
                 {book.isbn && (
                     <p className="text-xs text-muted-foreground">
-                        ISBN:{" "}
-                        <span className="text-foreground">{book.isbn}</span>
+                        ISBN: <span className="text-foreground">{book.isbn}</span>
                     </p>
                 )}
 
@@ -101,9 +86,7 @@ export default function BookInformation({
                         >
                             <Heart
                                 className={`size-4 transition-colors ${
-                                    book.is_favorite
-                                        ? "fill-red-500 text-red-500"
-                                        : "text-muted-foreground"
+                                    book.is_favorite ? "fill-red-500 text-red-500" : "text-muted-foreground"
                                 }`}
                             />
                         </motion.span>

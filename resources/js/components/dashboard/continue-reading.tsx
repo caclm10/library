@@ -42,24 +42,11 @@ export default function ContinueReading({ books }: Props) {
                     {books.map((book) => {
                         const progress =
                             book.total_pages > 0
-                                ? Math.min(
-                                      100,
-                                      Math.max(
-                                          0,
-                                          Math.round(
-                                              (book.current_page /
-                                                  book.total_pages) *
-                                                  100,
-                                          ),
-                                      ),
-                                  )
+                                ? Math.min(100, Math.max(0, Math.round((book.current_page / book.total_pages) * 100)))
                                 : 0;
 
                         return (
-                            <div
-                                key={book.id}
-                                className="flex items-center gap-4 p-4"
-                            >
+                            <div key={book.id} className="flex items-center gap-4 p-4">
                                 {/* Cover */}
                                 <Link
                                     href={`/books/${book.id}`}
@@ -74,10 +61,7 @@ export default function ContinueReading({ books }: Props) {
                                             loading="lazy"
                                         />
                                     ) : (
-                                        <BookOpen
-                                            className="size-6 text-muted-foreground"
-                                            strokeWidth={1.5}
-                                        />
+                                        <BookOpen className="size-6 text-muted-foreground" strokeWidth={1.5} />
                                     )}
                                 </Link>
 
@@ -91,17 +75,14 @@ export default function ContinueReading({ books }: Props) {
                                             {book.title}
                                         </Link>
 
-                                        <p className="truncate text-xs text-muted-foreground">
-                                            {book.author}
-                                        </p>
+                                        <p className="truncate text-xs text-muted-foreground">{book.author}</p>
                                     </div>
 
                                     {/* Reading progress */}
                                     <div className="flex flex-col gap-2">
                                         <div className="flex justify-between gap-2 text-xs tabular-nums text-muted-foreground">
                                             <span>
-                                                {book.current_page} of{" "}
-                                                {book.total_pages} pages
+                                                {book.current_page} of {book.total_pages} pages
                                             </span>
 
                                             <span>{progress}%</span>
@@ -118,17 +99,13 @@ export default function ContinueReading({ books }: Props) {
                                             <motion.div
                                                 className="h-full rounded-full bg-ring"
                                                 initial={{
-                                                    width: reducedMotion
-                                                        ? `${progress}%`
-                                                        : 0,
+                                                    width: reducedMotion ? `${progress}%` : 0,
                                                 }}
                                                 animate={{
                                                     width: `${progress}%`,
                                                 }}
                                                 transition={{
-                                                    duration: reducedMotion
-                                                        ? 0
-                                                        : 0.5,
+                                                    duration: reducedMotion ? 0 : 0.5,
                                                     ease: "easeOut",
                                                 }}
                                             />
@@ -151,26 +128,16 @@ export default function ContinueReading({ books }: Props) {
             ) : (
                 <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-card p-8 text-center">
                     <div className="rounded-full bg-secondary p-3">
-                        <BookOpen
-                            className="size-6 text-muted-foreground"
-                            strokeWidth={1.5}
-                        />
+                        <BookOpen className="size-6 text-muted-foreground" strokeWidth={1.5} />
                     </div>
 
                     <div className="flex flex-col gap-1">
-                        <h3 className="text-sm font-medium">
-                            No books in progress
-                        </h3>
+                        <h3 className="text-sm font-medium">No books in progress</h3>
 
-                        <p className="text-xs text-muted-foreground">
-                            Start reading a book to continue your journey.
-                        </p>
+                        <p className="text-xs text-muted-foreground">Start reading a book to continue your journey.</p>
                     </div>
 
-                    <Link
-                        href="/books/to-read"
-                        className="text-xs font-medium text-primary hover:underline"
-                    >
+                    <Link href="/books/to-read" className="text-xs font-medium text-primary hover:underline">
                         Browse your reading list
                     </Link>
                 </div>

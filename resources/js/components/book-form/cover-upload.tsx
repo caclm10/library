@@ -39,12 +39,9 @@ export default function CoverUpload({
         return () => URL.revokeObjectURL(url);
     }, [value]);
 
-    const coverUrl =
-        preview ??
-        (!removeCover && existingCover ? `/storage/${existingCover}` : null);
+    const coverUrl = preview ?? (!removeCover && existingCover ? `/storage/${existingCover}` : null);
 
-    const canRestore =
-        Boolean(existingCover) && (removeCover || Boolean(value));
+    const canRestore = Boolean(existingCover) && (removeCover || Boolean(value));
 
     function selectFile(file?: File) {
         if (!file) return;
@@ -82,9 +79,7 @@ export default function CoverUpload({
 
     return (
         <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-foreground">
-                Book Cover
-            </label>
+            <label className="text-sm font-medium text-foreground">Book Cover</label>
 
             <input
                 ref={inputRef}
@@ -112,20 +107,12 @@ export default function CoverUpload({
                     flex items-center gap-4 rounded-xl
                     border border-dashed p-4
                     transition-colors
-                    ${
-                        dragging
-                            ? "border-ring bg-muted"
-                            : "border-border bg-muted/50"
-                    }
+                    ${dragging ? "border-ring bg-muted" : "border-border bg-muted/50"}
                 `}
             >
                 <div className="flex aspect-[2/3] w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted">
                     {coverUrl ? (
-                        <img
-                            src={coverUrl}
-                            alt="Book cover"
-                            className="h-full w-full object-cover"
-                        />
+                        <img src={coverUrl} alt="Book cover" className="h-full w-full object-cover" />
                     ) : (
                         <BookOpen className="size-7 text-muted-foreground" />
                     )}
@@ -133,16 +120,10 @@ export default function CoverUpload({
 
                 <div className="flex min-w-0 flex-col gap-2">
                     <span className="truncate text-sm font-medium text-foreground">
-                        {value
-                            ? value.name
-                            : coverUrl
-                              ? "Current cover"
-                              : "No cover selected"}
+                        {value ? value.name : coverUrl ? "Current cover" : "No cover selected"}
                     </span>
 
-                    <p className="text-xs text-muted-foreground">
-                        JPG, PNG or WebP · Max 2 MB
-                    </p>
+                    <p className="text-xs text-muted-foreground">JPG, PNG or WebP · Max 2 MB</p>
 
                     <div className="flex flex-wrap gap-2">
                         <button
@@ -180,9 +161,7 @@ export default function CoverUpload({
                 </div>
             </div>
 
-            {(localError || error) && (
-                <p className="text-xs text-red-600">{localError || error}</p>
-            )}
+            {(localError || error) && <p className="text-xs text-red-600">{localError || error}</p>}
         </div>
     );
 }

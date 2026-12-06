@@ -43,27 +43,19 @@ export default function Stepper({ currentStep, onStepChange }: Props) {
                         >
                             <span
                                 className={`flex size-8 items-center justify-center rounded-full text-xs font-semibold ${
-                                    reduceMotion
-                                        ? ""
-                                        : "transition-colors duration-200"
+                                    reduceMotion ? "" : "transition-colors duration-200"
                                 } ${
                                     active || completed
                                         ? "bg-primary text-primary-foreground"
                                         : "bg-secondary text-muted-foreground"
                                 } ${active ? "ring-4 ring-ring/20" : ""}`}
                             >
-                                {completed ? (
-                                    <Check className="size-4" />
-                                ) : (
-                                    index + 1
-                                )}
+                                {completed ? <Check className="size-4" /> : index + 1}
                             </span>
 
                             <span
                                 className={`text-center text-xs ${
-                                    active
-                                        ? "font-semibold text-foreground"
-                                        : "text-muted-foreground"
+                                    active ? "font-semibold text-foreground" : "text-muted-foreground"
                                 }`}
                             >
                                 {label}

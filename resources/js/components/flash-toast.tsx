@@ -40,8 +40,7 @@ export default function FlashToast({ initialMessage }: Props) {
         }
 
         return router.on("success", (event) => {
-            const message = event.detail.page.props.toast as
-                ToastMessage | null | undefined;
+            const message = event.detail.page.props.toast as ToastMessage | null | undefined;
 
             showToast(message);
         });

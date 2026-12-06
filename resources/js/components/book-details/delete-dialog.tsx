@@ -99,10 +99,7 @@ export default function DeleteDialog({ book, open, onClose }: Props) {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                        <h2
-                            id="delete-dialog-title"
-                            className="text-lg font-semibold text-foreground"
-                        >
+                        <h2 id="delete-dialog-title" className="text-lg font-semibold text-foreground">
                             Delete book?
                         </h2>
 
@@ -112,16 +109,12 @@ export default function DeleteDialog({ book, open, onClose }: Props) {
                         >
                             <p>
                                 Are you sure you want to delete{" "}
-                                <strong className="font-medium text-foreground">
-                                    {book.title}
-                                </strong>{" "}
-                                from your library?
+                                <strong className="font-medium text-foreground">{book.title}</strong> from your library?
                             </p>
 
                             <p>
-                                Your reading progress and book cover will also
-                                be permanently deleted. This action cannot be
-                                undone.
+                                Your reading progress and book cover will also be permanently deleted. This action
+                                cannot be undone.
                             </p>
                         </div>
                     </div>

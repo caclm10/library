@@ -80,13 +80,8 @@ function validateStep(step: number, data: BookFormData): BookFormErrors {
             errors.total_pages = "Total pages must be a positive integer.";
         }
 
-        if (
-            data.current_page === "" ||
-            !Number.isInteger(current) ||
-            current < 0
-        ) {
-            errors.current_page =
-                "Current page must be a non-negative integer.";
+        if (data.current_page === "" || !Number.isInteger(current) || current < 0) {
+            errors.current_page = "Current page must be a non-negative integer.";
         } else if (current > total) {
             errors.current_page = "Current page cannot exceed total pages.";
         }
@@ -130,10 +125,7 @@ export default function BookForm({
         },
     };
 
-    function changeField<K extends keyof BookFormData>(
-        key: K,
-        value: BookFormData[K],
-    ) {
+    function changeField<K extends keyof BookFormData>(key: K, value: BookFormData[K]) {
         setData(key, value);
 
         setLocalErrors((previous) => {
@@ -180,22 +172,10 @@ export default function BookForm({
     }
 
     useEffect(() => {
-        if (
-            errors.title ||
-            errors.author ||
-            errors.isbn ||
-            errors.description ||
-            errors.cover ||
-            errors.remove_cover
-        ) {
+        if (errors.title || errors.author || errors.isbn || errors.description || errors.cover || errors.remove_cover) {
             setDirection(-1);
             setStep(0);
-        } else if (
-            errors.total_pages ||
-            errors.current_page ||
-            errors.status ||
-            errors.is_favorite
-        ) {
+        } else if (errors.total_pages || errors.current_page || errors.status || errors.is_favorite) {
             setDirection(-1);
             setStep(1);
         }
@@ -216,11 +196,7 @@ export default function BookForm({
                 className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
             >
                 <div className="overflow-hidden">
-                    <AnimatePresence
-                        mode="wait"
-                        initial={false}
-                        custom={direction}
-                    >
+                    <AnimatePresence mode="wait" initial={false} custom={direction}>
                         <motion.div
                             key={step}
                             custom={direction}
@@ -239,26 +215,16 @@ export default function BookForm({
                                     STEP {step + 1} OF 3
                                 </span>
 
-                                <h2 className="text-lg font-semibold text-foreground">
-                                    {steps[step].title}
-                                </h2>
+                                <h2 className="text-lg font-semibold text-foreground">{steps[step].title}</h2>
 
-                                <p className="text-sm text-muted-foreground">
-                                    {steps[step].description}
-                                </p>
+                                <p className="text-sm text-muted-foreground">{steps[step].description}</p>
                             </div>
 
                             {step === 0 && <BookInformation {...formProps} />}
 
                             {step === 1 && <ReadingDetails {...formProps} />}
 
-                            {step === 2 && (
-                                <Review
-                                    data={data}
-                                    existingCover={existingCover}
-                                    onEdit={goToStep}
-                                />
-                            )}
+                            {step === 2 && <Review data={data} existingCover={existingCover} onEdit={goToStep} />}
                         </motion.div>
                     </AnimatePresence>
                 </div>
@@ -293,12 +259,7 @@ export default function BookForm({
                             <ArrowRight className="size-4" />
                         </Button>
                     ) : (
-                        <Button
-                            type="button"
-                            processing={processing}
-                            processingText="Saving..."
-                            onClick={submit}
-                        >
+                        <Button type="button" processing={processing} processingText="Saving..." onClick={submit}>
                             <Check className="size-4" />
                             {submitLabel}
                         </Button>

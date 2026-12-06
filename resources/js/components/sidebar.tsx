@@ -142,21 +142,13 @@ export default function Sidebar({ open, onClose }: Props) {
     );
 }
 
-function SidebarContent({
-    mobile = false,
-    onClose,
-}: {
-    mobile?: boolean;
-    onClose?: () => void;
-}) {
+function SidebarContent({ mobile = false, onClose }: { mobile?: boolean; onClose?: () => void }) {
     const { url, props } = usePage<SharedProps>();
 
     const pathname = url.split("?")[0];
     const user = props.auth.user;
 
-    const alignment = mobile
-        ? "justify-start"
-        : "justify-center lg:justify-start";
+    const alignment = mobile ? "justify-start" : "justify-center lg:justify-start";
 
     const labelVisibility = mobile ? "block" : "hidden lg:block";
 
@@ -203,10 +195,7 @@ function SidebarContent({
             </div>
 
             {/* Navigation */}
-            <nav
-                aria-label="Main navigation"
-                className="flex flex-1 flex-col gap-6 overflow-y-auto py-6"
-            >
+            <nav aria-label="Main navigation" className="flex flex-1 flex-col gap-6 overflow-y-auto py-6">
                 {navigation.map((group) => (
                     <div key={group.title} className="flex flex-col gap-1">
                         <span
@@ -218,8 +207,7 @@ function SidebarContent({
                         {group.items.map((item) => {
                             const active =
                                 pathname === item.href ||
-                                (item.href === "/settings" &&
-                                    pathname.startsWith("/settings/"));
+                                (item.href === "/settings" && pathname.startsWith("/settings/"));
 
                             const Icon = item.icon;
 
@@ -236,14 +224,9 @@ function SidebarContent({
                                             : "text-sidebar-foreground hover:bg-accent/60"
                                     }`}
                                 >
-                                    <Icon
-                                        className="size-4 shrink-0"
-                                        strokeWidth={1.8}
-                                    />
+                                    <Icon className="size-4 shrink-0" strokeWidth={1.8} />
 
-                                    <span className={labelVisibility}>
-                                        {item.title}
-                                    </span>
+                                    <span className={labelVisibility}>{item.title}</span>
                                 </Link>
                             );
                         })}
@@ -254,25 +237,15 @@ function SidebarContent({
             {/* Profile */}
             {user && (
                 <div className="flex flex-col gap-2 border-t border-border pt-3">
-                    <div
-                        className={`flex items-center gap-3 rounded-lg p-1 ${alignment}`}
-                    >
+                    <div className={`flex items-center gap-3 rounded-lg p-1 ${alignment}`}>
                         <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-primary">
                             {user.name.charAt(0).toUpperCase()}
                         </div>
 
-                        <div
-                            className={`min-w-0 flex-1 flex-col ${
-                                mobile ? "flex" : "hidden lg:flex"
-                            }`}
-                        >
-                            <span className="truncate text-sm font-medium">
-                                {user.name}
-                            </span>
+                        <div className={`min-w-0 flex-1 flex-col ${mobile ? "flex" : "hidden lg:flex"}`}>
+                            <span className="truncate text-sm font-medium">{user.name}</span>
 
-                            <span className="truncate text-xs text-muted-foreground">
-                                {user.username}
-                            </span>
+                            <span className="truncate text-xs text-muted-foreground">{user.username}</span>
                         </div>
                     </div>
 

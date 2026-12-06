@@ -6,11 +6,10 @@ import Input from "../../components/input";
 import Button from "../../components/button";
 
 export default function Security() {
-    const { data, setData, patch, processing, errors, reset, clearErrors } =
-        useForm({
-            current_password: "",
-            password: "",
-        });
+    const { data, setData, patch, processing, errors, reset, clearErrors } = useForm({
+        current_password: "",
+        password: "",
+    });
 
     function submit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -23,18 +22,11 @@ export default function Security() {
 
     return (
         <SettingsLayout title="Security">
-            <form
-                onSubmit={submit}
-                className="flex flex-col gap-5 rounded-xl border border-border bg-card p-5"
-            >
+            <form onSubmit={submit} className="flex flex-col gap-5 rounded-xl border border-border bg-card p-5">
                 <div className="flex flex-col gap-1">
-                    <h2 className="text-lg font-semibold tracking-tight">
-                        Change Password
-                    </h2>
+                    <h2 className="text-lg font-semibold tracking-tight">Change Password</h2>
 
-                    <p className="text-sm text-muted-foreground">
-                        Update your account password.
-                    </p>
+                    <p className="text-sm text-muted-foreground">Update your account password.</p>
                 </div>
 
                 <Input
@@ -67,9 +59,7 @@ export default function Security() {
                         required
                     />
 
-                    <p className="text-xs text-muted-foreground">
-                        Use at least 6 characters.
-                    </p>
+                    <p className="text-xs text-muted-foreground">Use at least 6 characters.</p>
                 </div>
 
                 <div className="flex items-center justify-end">
@@ -77,9 +67,7 @@ export default function Security() {
                         type="submit"
                         processing={processing}
                         processingText="Updating..."
-                        disabled={
-                            !data.current_password || data.password.length < 6
-                        }
+                        disabled={!data.current_password || data.password.length < 6}
                     >
                         Update Password
                     </Button>

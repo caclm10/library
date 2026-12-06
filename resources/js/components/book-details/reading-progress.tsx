@@ -12,15 +12,7 @@ export default function ReadingProgress({ book, onUpdate }: Props) {
     const reduceMotion = useReducedMotion();
 
     const progress =
-        book.total_pages > 0
-            ? Math.min(
-                  100,
-                  Math.max(
-                      0,
-                      Math.round((book.current_page / book.total_pages) * 100),
-                  ),
-              )
-            : 0;
+        book.total_pages > 0 ? Math.min(100, Math.max(0, Math.round((book.current_page / book.total_pages) * 100))) : 0;
 
     const remaining = Math.max(0, book.total_pages - book.current_page);
 
@@ -42,9 +34,7 @@ export default function ReadingProgress({ book, onUpdate }: Props) {
     return (
         <section className="flex flex-col gap-5 rounded-xl border border-border bg-card p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-base font-semibold text-foreground">
-                    Reading Progress
-                </h2>
+                <h2 className="text-base font-semibold text-foreground">Reading Progress</h2>
 
                 <button
                     type="button"
@@ -58,13 +48,9 @@ export default function ReadingProgress({ book, onUpdate }: Props) {
 
             <div className="flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
-                    <span className="text-sm text-muted-foreground">
-                        Your progress
-                    </span>
+                    <span className="text-sm text-muted-foreground">Your progress</span>
 
-                    <span className="text-sm font-semibold tabular-nums text-foreground">
-                        {progress}%
-                    </span>
+                    <span className="text-sm font-semibold tabular-nums text-foreground">{progress}%</span>
                 </div>
 
                 <div
@@ -84,9 +70,7 @@ export default function ReadingProgress({ book, onUpdate }: Props) {
                             duration: reduceMotion ? 0 : 0.5,
                             ease: "easeOut",
                         }}
-                        className={`h-full rounded-full ${
-                            progress === 100 ? "bg-green-600" : "bg-primary"
-                        }`}
+                        className={`h-full rounded-full ${progress === 100 ? "bg-green-600" : "bg-primary"}`}
                     />
                 </div>
 
@@ -102,13 +86,9 @@ export default function ReadingProgress({ book, onUpdate }: Props) {
             <div className="grid grid-cols-3 gap-4 border-t border-border pt-5">
                 {stats.map((stat) => (
                     <div key={stat.label} className="flex flex-col gap-1">
-                        <span className="text-xs text-muted-foreground">
-                            {stat.label}
-                        </span>
+                        <span className="text-xs text-muted-foreground">{stat.label}</span>
 
-                        <span className="text-xl font-semibold tabular-nums text-foreground">
-                            {stat.value}
-                        </span>
+                        <span className="text-xl font-semibold tabular-nums text-foreground">{stat.value}</span>
                     </div>
                 ))}
             </div>

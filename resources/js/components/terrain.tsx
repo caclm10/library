@@ -22,10 +22,7 @@ export default function Terrain() {
                     return;
                 }
 
-                const dispose = await renderTerrain(
-                    canvas.current,
-                    () => appearance.current === "dark",
-                );
+                const dispose = await renderTerrain(canvas.current, () => appearance.current === "dark");
 
                 if (cancelled) {
                     dispose();

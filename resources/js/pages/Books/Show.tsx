@@ -87,17 +87,9 @@ export default function Show({ book }: Props) {
                 <BookMetadata book={book} />
             </motion.div>
 
-            <ProgressDialog
-                book={book}
-                open={progressOpen}
-                onClose={() => setProgressOpen(false)}
-            />
+            <ProgressDialog book={book} open={progressOpen} onClose={() => setProgressOpen(false)} />
 
-            <DeleteDialog
-                book={book}
-                open={deleteOpen}
-                onClose={() => setDeleteOpen(false)}
-            />
+            <DeleteDialog book={book} open={deleteOpen} onClose={() => setDeleteOpen(false)} />
         </AppLayout>
     );
 }

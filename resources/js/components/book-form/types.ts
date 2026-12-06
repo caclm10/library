@@ -19,10 +19,7 @@ export type BookFormProps = {
     data: BookFormData;
     errors: BookFormErrors;
     existingCover?: string | null;
-    setData: <K extends keyof BookFormData>(
-        key: K,
-        value: BookFormData[K],
-    ) => void;
+    setData: <K extends keyof BookFormData>(key: K, value: BookFormData[K]) => void;
 };
 
 export const initialBookFormData: BookFormData = {

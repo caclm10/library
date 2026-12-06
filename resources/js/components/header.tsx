@@ -24,10 +24,7 @@ export default function Header({ title, onSearch, onMenuClick }: Props) {
 
             {onSearch && (
                 <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg border border-border bg-background px-3 sm:max-w-60">
-                    <Search
-                        className="size-4 shrink-0 text-muted-foreground"
-                        strokeWidth={1.8}
-                    />
+                    <Search className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.8} />
 
                     <input
                         type="search"

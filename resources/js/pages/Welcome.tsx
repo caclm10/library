@@ -44,22 +44,17 @@ export default function Welcome() {
 
                     <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
                         A little space for
-                        <span className="block italic text-primary">
-                            every story.
-                        </span>
+                        <span className="block italic text-primary">every story.</span>
                     </h1>
 
                     <p className="max-w-md text-sm leading-relaxed text-foreground/70 sm:text-base">
-                        Collect your books, track your reading, and rediscover
-                        the stories that stay with you.
+                        Collect your books, track your reading, and rediscover the stories that stay with you.
                     </p>
                 </motion.div>
             </main>
 
             <footer className="relative z-10 px-6 py-6 text-center">
-                <p className="text-xs text-white/80">
-                    A quiet place for your reading journey.
-                </p>
+                <p className="text-xs text-white/80">A quiet place for your reading journey.</p>
             </footer>
         </div>
     );

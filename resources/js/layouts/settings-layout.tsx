@@ -42,13 +42,9 @@ export default function SettingsLayout({ children, title }: Props) {
             <Head title={`${title} - Settings`} />
 
             <div className="flex flex-col gap-1">
-                <h1 className="text-2xl font-semibold tracking-tight">
-                    Settings
-                </h1>
+                <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
 
-                <p className="text-sm text-muted-foreground">
-                    Manage your account and personal preferences.
-                </p>
+                <p className="text-sm text-muted-foreground">Manage your account and personal preferences.</p>
             </div>
 
             <div className="flex flex-col items-start gap-6 md:flex-row">
@@ -71,10 +67,7 @@ export default function SettingsLayout({ children, title }: Props) {
                                         : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                                 }`}
                             >
-                                <Icon
-                                    className="size-4 shrink-0"
-                                    strokeWidth={1.8}
-                                />
+                                <Icon className="size-4 shrink-0" strokeWidth={1.8} />
 
                                 {item.title}
                             </Link>
@@ -82,9 +75,7 @@ export default function SettingsLayout({ children, title }: Props) {
                     })}
                 </nav>
 
-                <section className="flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-6">
-                    {children}
-                </section>
+                <section className="flex w-full min-w-0 max-w-2xl flex-1 flex-col gap-6">{children}</section>
             </div>
         </AppLayout>
     );

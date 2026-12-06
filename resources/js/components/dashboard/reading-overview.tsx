@@ -42,9 +42,7 @@ export default function ReadingOverview({ statistics }: Props) {
             <div className="flex flex-col gap-1">
                 <h2 className="font-semibold">Reading Overview</h2>
 
-                <p className="text-sm text-muted-foreground">
-                    Distribution of your book collection.
-                </p>
+                <p className="text-sm text-muted-foreground">Distribution of your book collection.</p>
             </div>
 
             {/* Segmented bar */}
@@ -55,9 +53,7 @@ export default function ReadingOverview({ statistics }: Props) {
                             key={segment.label}
                             className="h-full"
                             initial={{
-                                width: reducedMotion
-                                    ? `${segment.percentage}%`
-                                    : 0,
+                                width: reducedMotion ? `${segment.percentage}%` : 0,
                             }}
                             animate={{
                                 width: `${segment.percentage}%`,
@@ -86,15 +82,11 @@ export default function ReadingOverview({ statistics }: Props) {
                         href={segment.href}
                         className="flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
                     >
-                        <span
-                            className={`size-2.5 shrink-0 rounded-full ${segment.color}`}
-                        />
+                        <span className={`size-2.5 shrink-0 rounded-full ${segment.color}`} />
 
                         <span>{segment.label}</span>
 
-                        <span className="font-medium tabular-nums text-foreground">
-                            ({segment.value})
-                        </span>
+                        <span className="font-medium tabular-nums text-foreground">({segment.value})</span>
                     </Link>
                 ))}
             </div>

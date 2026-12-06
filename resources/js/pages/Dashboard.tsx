@@ -12,12 +12,7 @@ import RecentlyAdded from "../components/dashboard/recently-added";
 import type { DashboardProps } from "../types/dashboard";
 import type { SharedProps } from "../types";
 
-export default function Dashboard({
-    statistics,
-    books,
-    continue_reading,
-    recently_added,
-}: DashboardProps) {
+export default function Dashboard({ statistics, books, continue_reading, recently_added }: DashboardProps) {
     const { auth } = usePage<SharedProps>().props;
 
     const [query, setQuery] = useState("");
@@ -26,9 +21,7 @@ export default function Dashboard({
     const searching = keyword.length > 0;
 
     const filteredBooks = books.filter((book) =>
-        `${book.title} ${book.author} ${book.isbn ?? ""}`
-            .toLowerCase()
-            .includes(keyword),
+        `${book.title} ${book.author} ${book.isbn ?? ""}`.toLowerCase().includes(keyword),
     );
 
     const stats = [
@@ -69,13 +62,10 @@ export default function Dashboard({
             {/* Page heading */}
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
-                    <h1 className="text-2xl font-semibold tracking-tight">
-                        Overview
-                    </h1>
+                    <h1 className="text-2xl font-semibold tracking-tight">Overview</h1>
 
                     <p className="text-sm text-muted-foreground">
-                        Welcome back, {auth.user?.name}. Here's your reading
-                        overview.
+                        Welcome back, {auth.user?.name}. Here's your reading overview.
                     </p>
                 </div>
 
@@ -106,10 +96,7 @@ export default function Dashboard({
             )}
 
             {/* Recently added / Search results */}
-            <RecentlyAdded
-                books={searching ? filteredBooks : recently_added}
-                searching={searching}
-            />
+            <RecentlyAdded books={searching ? filteredBooks : recently_added} searching={searching} />
         </AppLayout>
     );
 }

@@ -20,6 +20,10 @@ function getAppearance(): Appearance {
 }
 
 function resolveAppearance(appearance: Appearance): ResolvedAppearance {
+    if (typeof window === "undefined") {
+        return appearance === "system" ? "light" : appearance;
+    }
+
     if (appearance !== "system") {
         return appearance;
     }
@@ -28,6 +32,10 @@ function resolveAppearance(appearance: Appearance): ResolvedAppearance {
 }
 
 function applyAppearance(appearance: Appearance) {
+    if (typeof document === "undefined") {
+        return;
+    }
+
     const resolved = resolveAppearance(appearance);
 
     document.documentElement.classList.toggle("dark", resolved === "dark");
@@ -48,6 +56,10 @@ function subscribe(listener: () => void) {
 }
 
 function updateAppearance(appearance: Appearance) {
+    if (typeof window === "undefined") {
+        return;
+    }
+
     localStorage.setItem(STORAGE_KEY, appearance);
 
     applyAppearance(appearance);
@@ -55,6 +67,10 @@ function updateAppearance(appearance: Appearance) {
 }
 
 export function initializeAppearance() {
+    if (typeof window === "undefined") {
+        return;
+    }
+
     applyAppearance(getAppearance());
 
     window.matchMedia(MEDIA_QUERY).addEventListener("change", () => {
@@ -73,11 +89,7 @@ export function initializeAppearance() {
 }
 
 export function useAppearance() {
-    const appearance = useSyncExternalStore(
-        subscribe,
-        getAppearance,
-        (): Appearance => "system",
-    );
+    const appearance = useSyncExternalStore(subscribe, getAppearance, (): Appearance => "system");
 
     const resolvedAppearance = useSyncExternalStore(
         subscribe,

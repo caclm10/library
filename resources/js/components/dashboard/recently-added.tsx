@@ -14,9 +14,7 @@ export default function RecentlyAdded({ books, searching = false }: Props) {
         <section className="flex flex-col gap-4">
             {/* Heading */}
             <div className="flex items-center justify-between gap-3">
-                <h2 className="font-semibold">
-                    {searching ? "Search Results" : "Recently Added"}
-                </h2>
+                <h2 className="font-semibold">{searching ? "Search Results" : "Recently Added"}</h2>
 
                 <Link
                     href="/books"
@@ -37,17 +35,12 @@ export default function RecentlyAdded({ books, searching = false }: Props) {
             ) : (
                 <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-card p-8 text-center">
                     <div className="rounded-full bg-secondary p-3">
-                        <BookOpen
-                            className="size-6 text-muted-foreground"
-                            strokeWidth={1.5}
-                        />
+                        <BookOpen className="size-6 text-muted-foreground" strokeWidth={1.5} />
                     </div>
 
                     <div className="flex flex-col gap-1">
                         <h3 className="text-sm font-medium">
-                            {searching
-                                ? "No books found"
-                                : "Your library is empty"}
+                            {searching ? "No books found" : "Your library is empty"}
                         </h3>
 
                         <p className="text-xs text-muted-foreground">

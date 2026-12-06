@@ -21,10 +21,7 @@ export default function Register() {
     }
 
     return (
-        <AuthLayout
-            title="Create an account"
-            description="Enter your details to get started"
-        >
+        <AuthLayout title="Create an account" description="Enter your details to get started">
             <Head title="Register" />
 
             <form onSubmit={submit} className="flex flex-col gap-4">
@@ -51,9 +48,7 @@ export default function Register() {
                     autoCapitalize="none"
                     spellCheck={false}
                     value={data.username}
-                    onChange={(event) =>
-                        setData("username", event.target.value.toLowerCase())
-                    }
+                    onChange={(event) => setData("username", event.target.value.toLowerCase())}
                     error={errors.username}
                     disabled={processing}
                     minLength={3}
@@ -70,30 +65,21 @@ export default function Register() {
                     placeholder="At least 6 characters"
                     autoComplete="new-password"
                     value={data.password}
-                    onChange={(event) =>
-                        setData("password", event.target.value)
-                    }
+                    onChange={(event) => setData("password", event.target.value)}
                     error={errors.password}
                     disabled={processing}
                     minLength={6}
                     required
                 />
 
-                <Button
-                    type="submit"
-                    processing={processing}
-                    processingText="Creating account..."
-                >
+                <Button type="submit" processing={processing} processingText="Creating account...">
                     Create account
                 </Button>
             </form>
 
             <p className="text-center text-xs text-muted-foreground">
                 Already have an account?{" "}
-                <Link
-                    href="/login"
-                    className="font-medium text-foreground hover:underline"
-                >
+                <Link href="/login" className="font-medium text-foreground hover:underline">
                     Sign in
                 </Link>
             </p>

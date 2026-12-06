@@ -11,11 +11,10 @@ export default function Profile() {
     const { auth } = usePage<SharedProps>().props;
     const user = auth.user!;
 
-    const { data, setData, patch, processing, errors, isDirty, setDefaults } =
-        useForm({
-            name: user.name,
-            username: user.username,
-        });
+    const { data, setData, patch, processing, errors, isDirty, setDefaults } = useForm({
+        name: user.name,
+        username: user.username,
+    });
 
     function submit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -23,7 +22,7 @@ export default function Profile() {
         patch("/settings/profile", {
             preserveScroll: true,
             onSuccess: (page) => {
-                const { auth } = page.props as SharedProps;
+                const { auth } = page.props;
 
                 if (auth.user) {
                     const updated = {
@@ -40,18 +39,11 @@ export default function Profile() {
 
     return (
         <SettingsLayout title="Profile">
-            <form
-                onSubmit={submit}
-                className="flex flex-col gap-5 rounded-xl border border-border bg-card p-5"
-            >
+            <form onSubmit={submit} className="flex flex-col gap-5 rounded-xl border border-border bg-card p-5">
                 <div className="flex flex-col gap-1">
-                    <h2 className="text-lg font-semibold tracking-tight">
-                        Profile Information
-                    </h2>
+                    <h2 className="text-lg font-semibold tracking-tight">Profile Information</h2>
 
-                    <p className="text-sm text-muted-foreground">
-                        Update your name and username.
-                    </p>
+                    <p className="text-sm text-muted-foreground">Update your name and username.</p>
                 </div>
 
                 <Input
@@ -72,12 +64,7 @@ export default function Profile() {
                         name="username"
                         type="text"
                         value={data.username}
-                        onChange={(event) =>
-                            setData(
-                                "username",
-                                event.target.value.toLowerCase(),
-                            )
-                        }
+                        onChange={(event) => setData("username", event.target.value.toLowerCase())}
                         error={errors.username}
                         autoComplete="username"
                         autoCapitalize="none"
@@ -89,18 +76,12 @@ export default function Profile() {
                     />
 
                     <p className="text-xs text-muted-foreground">
-                        Use 3–30 characters with letters, numbers, and
-                        underscores.
+                        Use 3–30 characters with letters, numbers, and underscores.
                     </p>
                 </div>
 
                 <div className="flex items-center justify-end">
-                    <Button
-                        type="submit"
-                        processing={processing}
-                        processingText="Saving..."
-                        disabled={!isDirty}
-                    >
+                    <Button type="submit" processing={processing} processingText="Saving..." disabled={!isDirty}>
                         Save Changes
                     </Button>
                 </div>

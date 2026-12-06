@@ -15,12 +15,7 @@ type Props = {
     returnTo?: "dashboard" | "details";
 };
 
-export default function ProgressDialog({
-    book,
-    open,
-    onClose,
-    returnTo = "details",
-}: Props) {
+export default function ProgressDialog({ book, open, onClose, returnTo = "details" }: Props) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const reduceMotion = useReducedMotion();
 
@@ -50,27 +45,11 @@ export default function ProgressDialog({
     const currentPage = data.current_page;
 
     const progress =
-        book.total_pages > 0
-            ? Math.min(
-                  100,
-                  Math.max(
-                      0,
-                      Math.round((currentPage / book.total_pages) * 100),
-                  ),
-              )
-            : 0;
+        book.total_pages > 0 ? Math.min(100, Math.max(0, Math.round((currentPage / book.total_pages) * 100))) : 0;
 
-    const status =
-        currentPage === 0
-            ? "To Read"
-            : currentPage === book.total_pages
-              ? "Completed"
-              : "Reading";
+    const status = currentPage === 0 ? "To Read" : currentPage === book.total_pages ? "Completed" : "Reading";
 
-    const valid =
-        Number.isInteger(currentPage) &&
-        currentPage >= 0 &&
-        currentPage <= book.total_pages;
+    const valid = Number.isInteger(currentPage) && currentPage >= 0 && currentPage <= book.total_pages;
 
     function submit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -137,16 +116,11 @@ export default function ProgressDialog({
                     {/* Header */}
                     <div className="flex items-start justify-between gap-4">
                         <div className="flex flex-col gap-1">
-                            <h2
-                                id="progress-dialog-title"
-                                className="text-lg font-semibold text-foreground"
-                            >
+                            <h2 id="progress-dialog-title" className="text-lg font-semibold text-foreground">
                                 Update Progress
                             </h2>
 
-                            <p className="text-sm text-muted-foreground">
-                                How far have you read?
-                            </p>
+                            <p className="text-sm text-muted-foreground">How far have you read?</p>
                         </div>
 
                         <button
@@ -175,18 +149,11 @@ export default function ProgressDialog({
                                     error={errors.current_page}
                                     disabled={processing}
                                     required
-                                    onChange={(event) =>
-                                        setData(
-                                            "current_page",
-                                            event.target.valueAsNumber,
-                                        )
-                                    }
+                                    onChange={(event) => setData("current_page", event.target.valueAsNumber)}
                                 />
                             </div>
 
-                            <span className="pb-2.5 text-sm text-muted-foreground">
-                                / {book.total_pages}
-                            </span>
+                            <span className="pb-2.5 text-sm text-muted-foreground">/ {book.total_pages}</span>
                         </div>
 
                         <input
@@ -194,17 +161,10 @@ export default function ProgressDialog({
                             min={0}
                             max={book.total_pages}
                             step={1}
-                            value={
-                                Number.isFinite(currentPage) ? currentPage : 0
-                            }
+                            value={Number.isFinite(currentPage) ? currentPage : 0}
                             disabled={processing}
                             aria-label="Current reading page"
-                            onChange={(event) =>
-                                setData(
-                                    "current_page",
-                                    Number(event.target.value),
-                                )
-                            }
+                            onChange={(event) => setData("current_page", Number(event.target.value))}
                             className="h-2 w-full cursor-pointer accent-primary"
                         />
                     </div>
@@ -212,9 +172,7 @@ export default function ProgressDialog({
                     {/* Progress preview */}
                     <div className="flex flex-col gap-3">
                         <div className="flex items-center justify-between">
-                            <span className="text-sm text-muted-foreground">
-                                Reading progress
-                            </span>
+                            <span className="text-sm text-muted-foreground">Reading progress</span>
 
                             <span className="text-sm font-semibold tabular-nums text-foreground">
                                 {Number.isFinite(progress) ? progress : 0}%
@@ -224,17 +182,13 @@ export default function ProgressDialog({
                         <div className="h-2 overflow-hidden rounded-full bg-muted">
                             <motion.div
                                 animate={{
-                                    width: `${
-                                        Number.isFinite(progress) ? progress : 0
-                                    }%`,
+                                    width: `${Number.isFinite(progress) ? progress : 0}%`,
                                 }}
                                 transition={{
                                     duration: reduceMotion ? 0 : 0.2,
                                 }}
                                 className={`h-full rounded-full ${
-                                    currentPage === book.total_pages
-                                        ? "bg-green-600"
-                                        : "bg-primary"
+                                    currentPage === book.total_pages ? "bg-green-600" : "bg-primary"
                                 }`}
                             />
                         </div>

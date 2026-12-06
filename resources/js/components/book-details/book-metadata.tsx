@@ -36,9 +36,7 @@ export default function BookMetadata({ book }: Props) {
                 <div key={item.label} className="flex flex-col gap-1">
                     <span className="text-xs text-muted-foreground">{item.label}</span>
 
-                    <span className="text-sm font-medium text-foreground">
-                        {item.value}
-                    </span>
+                    <span className="text-sm font-medium text-foreground">{item.value}</span>
                 </div>
             ))}
         </section>

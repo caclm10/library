@@ -16,5 +16,4 @@ export interface Book {
     updated_at: string;
 }
 
-export type LibraryCategory =
-    "all" | "favorites" | "reading" | "to_read" | "completed";
+export type LibraryCategory = "all" | "favorites" | "reading" | "to_read" | "completed";

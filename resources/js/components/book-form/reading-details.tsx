@@ -26,11 +26,7 @@ const statuses: {
     },
 ];
 
-export default function ReadingDetails({
-    data,
-    errors,
-    setData,
-}: BookFormProps) {
+export default function ReadingDetails({ data, errors, setData }: BookFormProps) {
     const progress = getProgress(data);
     const reduceMotion = useReducedMotion();
 
@@ -65,10 +61,7 @@ export default function ReadingDetails({
 
         if (current === 0) {
             setData("status", "to_read");
-        } else if (
-            Number(data.total_pages) > 0 &&
-            current === Number(data.total_pages)
-        ) {
+        } else if (Number(data.total_pages) > 0 && current === Number(data.total_pages)) {
             setData("status", "completed");
         } else if (current > 0 && current < Number(data.total_pages)) {
             setData("status", "reading");
@@ -108,9 +101,7 @@ export default function ReadingDetails({
                 <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">Reading Progress</span>
 
-                    <span className="font-medium text-foreground">
-                        {progress}%
-                    </span>
+                    <span className="font-medium text-foreground">{progress}%</span>
                 </div>
 
                 <div className="h-1.5 overflow-hidden rounded-full bg-border">
@@ -126,9 +117,7 @@ export default function ReadingDetails({
             </div>
 
             <fieldset className="flex flex-col gap-2">
-                <legend className="mb-2 text-sm font-medium text-foreground">
-                    Reading Status
-                </legend>
+                <legend className="mb-2 text-sm font-medium text-foreground">Reading Status</legend>
 
                 {statuses.map((status) => {
                     const selected = data.status === status.value;
@@ -137,9 +126,7 @@ export default function ReadingDetails({
                         <label
                             key={status.value}
                             className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 transition-colors ${
-                                selected
-                                    ? "border-ring bg-muted"
-                                    : "border-border hover:bg-muted"
+                                selected ? "border-ring bg-muted" : "border-border hover:bg-muted"
                             }`}
                         >
                             <input
@@ -152,49 +139,33 @@ export default function ReadingDetails({
                             />
 
                             <div className="flex flex-col gap-1">
-                                <span className="text-sm font-medium text-foreground">
-                                    {status.label}
-                                </span>
+                                <span className="text-sm font-medium text-foreground">{status.label}</span>
 
-                                <span className="text-xs text-muted-foreground">
-                                    {status.description}
-                                </span>
+                                <span className="text-xs text-muted-foreground">{status.description}</span>
                             </div>
                         </label>
                     );
                 })}
 
-                {errors.status && (
-                    <p className="text-xs text-red-600">{errors.status}</p>
-                )}
+                {errors.status && <p className="text-xs text-red-600">{errors.status}</p>}
             </fieldset>
 
             <div className="border-t border-border pt-4">
                 <label className="flex cursor-pointer items-center gap-3">
                     <Heart
-                        className={`size-5 ${
-                            data.is_favorite
-                                ? "fill-red-500 text-red-500"
-                                : "text-muted-foreground"
-                        }`}
+                        className={`size-5 ${data.is_favorite ? "fill-red-500 text-red-500" : "text-muted-foreground"}`}
                     />
 
                     <div className="flex flex-1 flex-col gap-1">
-                        <span className="text-sm font-medium text-foreground">
-                            Add to Favorites
-                        </span>
+                        <span className="text-sm font-medium text-foreground">Add to Favorites</span>
 
-                        <span className="text-xs text-muted-foreground">
-                            Mark this book as one of your favorites.
-                        </span>
+                        <span className="text-xs text-muted-foreground">Mark this book as one of your favorites.</span>
                     </div>
 
                     <input
                         type="checkbox"
                         checked={data.is_favorite}
-                        onChange={(e) =>
-                            setData("is_favorite", e.target.checked)
-                        }
+                        onChange={(e) => setData("is_favorite", e.target.checked)}
                         className="size-4 rounded accent-primary"
                     />
                 </label>

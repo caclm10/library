@@ -21,11 +21,7 @@ export default function Review({ data, existingCover, onEdit }: Props) {
         ["Favorite", data.is_favorite ? "Yes" : "No"],
     ];
 
-    const coverUrl =
-        coverPreview ??
-        (!data.remove_cover && existingCover
-            ? `/storage/${existingCover}`
-            : null);
+    const coverUrl = coverPreview ?? (!data.remove_cover && existingCover ? `/storage/${existingCover}` : null);
 
     useEffect(() => {
         if (!data.cover) {
@@ -45,20 +41,14 @@ export default function Review({ data, existingCover, onEdit }: Props) {
             <div className="flex items-center gap-4">
                 <div className="flex aspect-[2/3] w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted">
                     {coverUrl ? (
-                        <img
-                            src={coverUrl}
-                            alt="Book cover"
-                            className="h-full w-full object-cover"
-                        />
+                        <img src={coverUrl} alt="Book cover" className="h-full w-full object-cover" />
                     ) : (
                         <BookOpen className="size-8 text-muted-foreground" />
                     )}
                 </div>
 
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <h3 className="wrap-break-word font-semibold text-foreground">
-                        {data.title}
-                    </h3>
+                    <h3 className="wrap-break-word font-semibold text-foreground">{data.title}</h3>
 
                     <p className="text-sm text-muted-foreground">{data.author}</p>
 
@@ -77,9 +67,7 @@ export default function Review({ data, existingCover, onEdit }: Props) {
                     )}
                 </div>
 
-                {data.is_favorite && (
-                    <Heart className="size-5 shrink-0 fill-red-500 text-red-500" />
-                )}
+                {data.is_favorite && <Heart className="size-5 shrink-0 fill-red-500 text-red-500" />}
             </div>
 
             <section className="flex flex-col gap-3 border-t border-border pt-4">
@@ -121,15 +109,10 @@ export default function Review({ data, existingCover, onEdit }: Props) {
 
                 <dl className="divide-y divide-border">
                     {details.map(([label, value]) => (
-                        <div
-                            key={label}
-                            className="flex items-center justify-between gap-3 py-2.5 text-sm"
-                        >
+                        <div key={label} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                             <dt className="text-muted-foreground">{label}</dt>
 
-                            <dd className="font-medium text-foreground">
-                                {value}
-                            </dd>
+                            <dd className="font-medium text-foreground">{value}</dd>
                         </div>
                     ))}
                 </dl>
@@ -142,10 +125,7 @@ export default function Review({ data, existingCover, onEdit }: Props) {
                     </div>
 
                     <div className="h-1.5 overflow-hidden rounded-full bg-border">
-                        <div
-                            className="h-full rounded-full bg-primary"
-                            style={{ width: `${progress}%` }}
-                        />
+                        <div className="h-full rounded-full bg-primary" style={{ width: `${progress}%` }} />
                     </div>
                 </div>
             </section>

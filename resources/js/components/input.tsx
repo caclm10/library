@@ -5,22 +5,12 @@ interface Props extends ComponentProps<"input"> {
     error?: string;
 }
 
-export default function Input({
-    label,
-    error,
-    id,
-    name,
-    className = "",
-    ...props
-}: Props) {
+export default function Input({ label, error, id, name, className = "", ...props }: Props) {
     const inputId = id ?? name;
 
     return (
         <div className="flex flex-col gap-1.5">
-            <label
-                htmlFor={inputId}
-                className="text-sm font-medium text-foreground"
-            >
+            <label htmlFor={inputId} className="text-sm font-medium text-foreground">
                 {label}
             </label>
 

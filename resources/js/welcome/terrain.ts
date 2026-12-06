@@ -7,10 +7,7 @@ const ROWS = 3;
 
 const INTRO_SECONDS = 2.4;
 
-export async function renderTerrain(
-    canvas: HTMLCanvasElement,
-    isDark: () => boolean,
-): Promise<() => void> {
+export async function renderTerrain(canvas: HTMLCanvasElement, isDark: () => boolean): Promise<() => void> {
     const gpu = await init();
 
     const output = surface(gpu, canvas, {
@@ -38,18 +35,14 @@ export async function renderTerrain(
     try {
         await terrain.compile(output);
 
-        const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)",
-        ).matches;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         const time = clock(gpu);
 
         frameLoop(gpu, (frame) => {
             const elapsed = time.time;
 
-            const intro = reducedMotion
-                ? 1
-                : 1 - (1 - Math.min(1, elapsed / INTRO_SECONDS)) ** 3;
+            const intro = reducedMotion ? 1 : 1 - (1 - Math.min(1, elapsed / INTRO_SECONDS)) ** 3;
 
             const darkMode = isDark() ? 1 : 0;
 

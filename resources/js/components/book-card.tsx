@@ -14,10 +14,7 @@ const statuses: Record<BookStatus, string> = {
 };
 
 export default function BookCard({ book }: BookCardProps) {
-    const progress =
-        book.total_pages > 0
-            ? Math.round((book.current_page / book.total_pages) * 100)
-            : 0;
+    const progress = book.total_pages > 0 ? Math.round((book.current_page / book.total_pages) * 100) : 0;
 
     return (
         <Link
@@ -44,19 +41,12 @@ export default function BookCard({ book }: BookCardProps) {
                         "
                     />
                 ) : (
-                    <BookOpen
-                        size={40}
-                        strokeWidth={1.25}
-                        className="text-muted-foreground"
-                    />
+                    <BookOpen size={40} strokeWidth={1.25} className="text-muted-foreground" />
                 )}
 
                 {book.is_favorite && (
                     <div className="absolute right-3 top-3 rounded-full bg-card p-2 shadow-sm">
-                        <Heart
-                            size={16}
-                            className="fill-red-500 text-red-500"
-                        />
+                        <Heart size={16} className="fill-red-500 text-red-500" />
                     </div>
                 )}
             </div>
@@ -67,9 +57,7 @@ export default function BookCard({ book }: BookCardProps) {
                         {book.title}
                     </h3>
 
-                    <p className="truncate text-xs text-muted-foreground">
-                        {book.author}
-                    </p>
+                    <p className="truncate text-xs text-muted-foreground">{book.author}</p>
                 </div>
 
                 <div>
@@ -81,7 +69,8 @@ export default function BookCard({ book }: BookCardProps) {
                 <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-1 text-xs tabular-nums text-muted-foreground">
                         <span>
-                            {book.current_page} / {book.total_pages}<span className="hidden sm:inline"> pages</span>
+                            {book.current_page} / {book.total_pages}
+                            <span className="hidden sm:inline"> pages</span>
                         </span>
 
                         <span className="shrink-0">{progress}%</span>

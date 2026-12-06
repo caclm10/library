@@ -1,11 +1,5 @@
 import { Head, Link } from "@inertiajs/react";
-import {
-    BookOpen,
-    Plus,
-    Search,
-    ChevronLeft,
-    ChevronRight,
-} from "lucide-react";
+import { BookOpen, Plus, Search, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 
 import AppLayout from "../../layouts/app-layout";
@@ -86,8 +80,7 @@ function LibraryIndex({ books, category }: Props) {
                 book.author.toLowerCase().includes(keyword) ||
                 (book.isbn ?? "").toLowerCase().includes(keyword);
 
-            const matchesStatus =
-                !showStatusFilter || status === "all" || book.status === status;
+            const matchesStatus = !showStatusFilter || status === "all" || book.status === status;
 
             return matchesSearch && matchesStatus;
         })
@@ -100,16 +93,10 @@ function LibraryIndex({ books, category }: Props) {
                     return b.title.localeCompare(a.title);
 
                 case "oldest":
-                    return (
-                        new Date(a.created_at).getTime() -
-                        new Date(b.created_at).getTime()
-                    );
+                    return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
 
                 default:
-                    return (
-                        new Date(b.created_at).getTime() -
-                        new Date(a.created_at).getTime()
-                    );
+                    return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
             }
         });
 
@@ -117,10 +104,7 @@ function LibraryIndex({ books, category }: Props) {
 
     const currentPage = Math.min(page, totalPages);
 
-    const visibleBooks = filteredBooks.slice(
-        (currentPage - 1) * PAGE_SIZE,
-        currentPage * PAGE_SIZE,
-    );
+    const visibleBooks = filteredBooks.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
     return (
         <AppLayout title={config.title}>
@@ -130,13 +114,9 @@ function LibraryIndex({ books, category }: Props) {
                 {/* Page heading */}
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-col gap-1">
-                        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">
-                            {config.title}
-                        </h1>
+                        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">{config.title}</h1>
 
-                        <p className="text-sm text-muted-foreground">
-                            {config.description}
-                        </p>
+                        <p className="text-sm text-muted-foreground">{config.description}</p>
                     </div>
                     <Link
                         href="/books/create"
@@ -150,10 +130,7 @@ function LibraryIndex({ books, category }: Props) {
                 {/* Toolbar */}
                 <div className="flex flex-wrap items-center gap-3">
                     <div className="relative w-full sm:w-auto sm:min-w-48 sm:flex-1">
-                        <Search
-                            size={16}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                        />
+                        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
 
                         <input
                             type="search"
@@ -173,9 +150,7 @@ function LibraryIndex({ books, category }: Props) {
                             aria-label="Filter by status"
                             value={status}
                             onChange={(event) => {
-                                setStatus(
-                                    event.target.value as BookStatus | "all",
-                                );
+                                setStatus(event.target.value as BookStatus | "all");
                                 setPage(1);
                             }}
                         >
@@ -203,8 +178,7 @@ function LibraryIndex({ books, category }: Props) {
 
                 {/* Book count */}
                 <p className="text-sm text-muted-foreground">
-                    {filteredBooks.length}{" "}
-                    {filteredBooks.length === 1 ? "book" : "books"}
+                    {filteredBooks.length} {filteredBooks.length === 1 ? "book" : "books"}
                 </p>
 
                 {/* Book collection */}
@@ -217,24 +191,16 @@ function LibraryIndex({ books, category }: Props) {
                 ) : (
                     <div className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border bg-card p-8 text-center">
                         <div className="rounded-full bg-muted p-4">
-                            <BookOpen
-                                size={28}
-                                strokeWidth={1.5}
-                                className="text-muted-foreground"
-                            />
+                            <BookOpen size={28} strokeWidth={1.5} className="text-muted-foreground" />
                         </div>
 
                         <div className="flex flex-col gap-1">
                             <h2 className="font-medium text-foreground">
-                                {books.length === 0
-                                    ? config.emptyTitle
-                                    : "No books found"}
+                                {books.length === 0 ? config.emptyTitle : "No books found"}
                             </h2>
 
                             <p className="text-sm text-muted-foreground">
-                                {books.length === 0
-                                    ? config.emptyDescription
-                                    : "Try adjusting your search or filters."}
+                                {books.length === 0 ? config.emptyDescription : "Try adjusting your search or filters."}
                             </p>
                         </div>
                     </div>

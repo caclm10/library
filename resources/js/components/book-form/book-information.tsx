@@ -2,12 +2,7 @@ import Input from "../input";
 import CoverUpload from "./cover-upload";
 import type { BookFormProps } from "./types";
 
-export default function BookInformation({
-    data,
-    errors,
-    setData,
-    existingCover,
-}: BookFormProps) {
+export default function BookInformation({ data, errors, setData, existingCover }: BookFormProps) {
     return (
         <div className="flex flex-col gap-4">
             <CoverUpload
@@ -63,16 +58,11 @@ export default function BookInformation({
                     placeholder="ISBN-10 or ISBN-13"
                 />
 
-                <p className="text-xs text-muted-foreground">
-                    Optional. Enter the book's ISBN.
-                </p>
+                <p className="text-xs text-muted-foreground">Optional. Enter the book's ISBN.</p>
             </div>
 
             <div className="flex flex-col gap-1.5">
-                <label
-                    htmlFor="description"
-                    className="text-sm font-medium text-foreground"
-                >
+                <label htmlFor="description" className="text-sm font-medium text-foreground">
                     Description
                 </label>
 
@@ -84,15 +74,11 @@ export default function BookInformation({
                     onChange={(e) => setData("description", e.target.value)}
                     placeholder="Write a short description of the book..."
                     className={`w-full resize-y rounded-lg border bg-card px-3 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:ring-2 focus:ring-ring/20 ${
-                        errors.description
-                            ? "border-red-500"
-                            : "border-border focus:border-ring"
+                        errors.description ? "border-red-500" : "border-border focus:border-ring"
                     }`}
                 />
 
-                {errors.description && (
-                    <p className="text-xs text-red-600">{errors.description}</p>
-                )}
+                {errors.description && <p className="text-xs text-red-600">{errors.description}</p>}
             </div>
         </div>
     );

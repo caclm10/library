@@ -4,10 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import AppLayout from "../../layouts/app-layout";
 import BookForm from "../../components/book-form";
 
-import {
-    initialBookFormData,
-    type BookFormData,
-} from "../../components/book-form/types";
+import { initialBookFormData, type BookFormData } from "../../components/book-form/types";
 
 export default function Create() {
     const { data, setData, errors, processing, post } = useForm<BookFormData>({
@@ -35,22 +32,12 @@ export default function Create() {
                 </Link>
 
                 <div className="flex flex-col gap-1">
-                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-                        Add Book
-                    </h1>
+                    <h1 className="text-2xl font-semibold tracking-tight text-foreground">Add Book</h1>
 
-                    <p className="text-sm text-muted-foreground">
-                        Add a new book to your personal library.
-                    </p>
+                    <p className="text-sm text-muted-foreground">Add a new book to your personal library.</p>
                 </div>
 
-                <BookForm
-                    data={data}
-                    errors={errors}
-                    setData={setData}
-                    processing={processing}
-                    onSubmit={submit}
-                />
+                <BookForm data={data} errors={errors} setData={setData} processing={processing} onSubmit={submit} />
             </div>
         </AppLayout>
     );
