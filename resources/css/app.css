@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@source '../js';
+
+@source not '../../storage';
+
+@source inline("flex items-center justify-between gap-1 rounded-md border border-gray-200 border-gray-300 border-gray-900 bg-gray-900 hover:bg-gray-50 px-3 py-1.5 text-sm text-white text-gray-400 text-gray-700");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans:
+        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+    --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+@theme {
+    --color-background: #fafbf9;
+    --color-foreground: #292e2a;
+
+    --color-card: #ffffff;
+    --color-card-foreground: #292e2a;
+
+    --color-primary: #45604b;
+    --color-primary-foreground: #ffffff;
+
+    --color-secondary: #f0f3ee;
+    --color-secondary-foreground: #45604b;
+
+    --color-muted: #f4f6f2;
+    --color-muted-foreground: #737e72;
+
+    --color-accent: #e0e8dd;
+    --color-accent-foreground: #354d3b;
+
+    --color-border: #e2e6df;
+    --color-ring: #78977c;
+
+    --color-sidebar: #f4f6f2;
+    --color-sidebar-foreground: #5b665d;
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+    }
+
+    .dark {
+        color-scheme: dark;
+
+        --color-background: #171c18;
+        --color-foreground: #e4eae2;
+
+        --color-card: #202622;
+        --color-card-foreground: #e4eae2;
+
+        --color-primary: #a3c3a5;
+        --color-primary-foreground: #172319;
+
+        --color-secondary: #29332b;
+        --color-secondary-foreground: #c1d3c0;
+
+        --color-muted: #252d27;
+        --color-muted-foreground: #9ba99b;
+
+        --color-accent: #303e32;
+        --color-accent-foreground: #c9dec8;
+
+        --color-border: #343e35;
+        --color-ring: #89a98d;
+
+        --color-sidebar: #1c221e;
+        --color-sidebar-foreground: #a6b3a7;
+    }
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-foreground);
+    }
+}

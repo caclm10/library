@@ -1,0 +1,37 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Go build output
+/app
+
+# Frontend dependencies and build output
+/node_modules/
+/.vite/
+/public/build/
+/public/hot
+/bootstrap/ssr/
+
+# SQLite database
+/storage/*.sqlite
+/storage/*.sqlite-*
+
+# Storage and uploaded files
+/storage/app/**
+!/storage/app/**/
+!/storage/app/**/.gitignore
+
+# Runtime files
+/storage/framework/**
+!/storage/framework/**/
+!/storage/framework/**/.gitignore
+
+# Logs
+/storage/logs/**
+!/storage/logs/**/
+!/storage/logs/**/.gitignore
+
+# Operating system files
+.DS_Store
+Thumbs.db
