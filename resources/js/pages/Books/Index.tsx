@@ -126,11 +126,11 @@ function LibraryIndex({ books, category }: Props) {
         <AppLayout title={config.title}>
             <Head title={config.title} />
 
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-4 md:gap-6">
                 {/* Page heading */}
-                <div className="flex items-center justify-between gap-4">
-                    <div className="flex flex-col gap-1">
-                        <h1 className="text-2xl font-semibold tracking-tight">
+                <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 flex-col gap-1">
+                        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">
                             {config.title}
                         </h1>
 
@@ -140,16 +140,16 @@ function LibraryIndex({ books, category }: Props) {
                     </div>
                     <Link
                         href="/books/create"
-                        className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                        className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 md:px-4"
                     >
-                        <Plus className="size-4" />
+                        <Plus className="size-4 shrink-0" />
                         Add Book
                     </Link>
                 </div>
 
                 {/* Toolbar */}
                 <div className="flex flex-wrap items-center gap-3">
-                    <div className="relative min-w-48 flex-1">
+                    <div className="relative w-full sm:w-auto sm:min-w-48 sm:flex-1">
                         <Search
                             size={16}
                             className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
@@ -209,7 +209,7 @@ function LibraryIndex({ books, category }: Props) {
 
                 {/* Book collection */}
                 {visibleBooks.length > 0 ? (
-                    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+                    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-4 2xl:grid-cols-5">
                         {visibleBooks.map((book) => (
                             <BookCard key={book.id} book={book} />
                         ))}

@@ -32,7 +32,7 @@ export default function BookCard({ book }: BookCardProps) {
                 focus-visible:outline-ring
             "
         >
-            <div className="relative flex aspect-[4/5] items-center justify-center bg-muted">
+            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-muted">
                 {book.cover ? (
                     <img
                         src={`/storage/${book.cover}`}
@@ -61,9 +61,9 @@ export default function BookCard({ book }: BookCardProps) {
                 )}
             </div>
 
-            <div className="flex flex-col gap-3 p-4">
+            <div className="flex flex-col gap-2.5 p-3 md:gap-3 md:p-4">
                 <div className="flex flex-col gap-1">
-                    <h3 className="truncate text-sm font-semibold text-foreground">
+                    <h3 className="line-clamp-2 min-h-10 break-words text-sm font-semibold leading-5 text-foreground">
                         {book.title}
                     </h3>
 
@@ -79,12 +79,12 @@ export default function BookCard({ book }: BookCardProps) {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <div className="flex items-center justify-between gap-1 text-xs tabular-nums text-muted-foreground">
                         <span>
-                            {book.current_page} / {book.total_pages} pages
+                            {book.current_page} / {book.total_pages}<span className="hidden sm:inline"> pages</span>
                         </span>
 
-                        <span>{progress}%</span>
+                        <span className="shrink-0">{progress}%</span>
                     </div>
 
                     <div className="h-1.5 overflow-hidden rounded-full bg-muted">
